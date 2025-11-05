@@ -51,7 +51,7 @@ export default function PortfolioPage() {
         setHoldings(normalized);
 
         // ✅ Fetch portfolio growth history
-        const historyRes = await axios.get("http://localhost:8080/api/portfolio/history", {
+        const historyRes = await axios.get("https://fullstack-project-backend-production.up.railway.app/api/portfolio/history", {
           headers: { Authorization: `Bearer ${token}` },
         });
         setHistory(historyRes.data);

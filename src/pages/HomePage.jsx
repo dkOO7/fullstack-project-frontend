@@ -141,7 +141,7 @@ export default function HomePage() {
     try {
       const token = localStorage.getItem("jwt");
       await axios.post(
-        `http://localhost:8080/api/trade/${tradeType}/${stock.symbol}?quantity=${qty}`,
+        `https://fullstack-project-backend-production.up.railway.app/api/trade/${tradeType}/${stock.symbol}?quantity=${qty}`,
         {},
         { headers: { Authorization: `Bearer ${token}` } }
       );
@@ -196,7 +196,7 @@ export default function HomePage() {
         <h1 className="text-2xl font-bold text-indigo-400">TradeSim</h1>
         <div className="flex items-center gap-3">
           <button
-            onClick={() => window.open("http://localhost:8080/api/trades/export", "_blank")}
+            onClick={() => window.open("https://fullstack-project-backend-production.up.railway.app/api/trades/export", "_blank")}
             className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 rounded-lg text-white transition-all"
           >
             Export CSV
